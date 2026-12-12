@@ -1,0 +1,587 @@
+{% extends "base.html" %}
+
+{% block title %}{{ profile.full_name }} — {{ profile.headline }}{% endblock %}
+{% block meta_description %}{{ profile.hero_summary }}{% endblock %}
+
+{% block body %}
+<!-- ======================================================================= -->
+<!-- Navigation Bar                                                          -->
+<!-- ======================================================================= -->
+<header class="navbar" id="navbar">
+    <div class="container nav-inner">
+        <a href="#home" class="nav-brand" aria-label="{{ profile.full_name }} Home">
+            <span class="brand-mark">AK</span>
+            <span>{{ profile.full_name }}</span>
+        </a>
+
+        <nav aria-label="Primary navigation">
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="#resume" class="nav-link">Resume</a></li>
+            </ul>
+        </nav>
+
+        <div class="nav-actions">
+            {% if resume_info.exists %}
+            <a href="{{ resume_info.url }}" download class="btn btn-secondary btn-sm nav-resume-desktop">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Resume
+            </a>
+            {% else %}
+            <a href="#resume" class="btn btn-secondary btn-sm nav-resume-desktop">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                Resume
+            </a>
+            {% endif %}
+
+            <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle color theme" title="Toggle Light/Dark Mode">
+                <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                <svg id="themeIconMoon" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </button>
+
+            <button type="button" class="icon-btn mobile-toggle" id="mobileMenuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+            </button>
+        </div>
+    </div>
+</header>
+
+<div class="mobile-drawer" id="mobileDrawer">
+    <a href="#home" class="nav-link">Home</a>
+    <a href="#about" class="nav-link">About</a>
+    <a href="#skills" class="nav-link">Skills</a>
+    <a href="#projects" class="nav-link">Projects</a>
+    <a href="#contact" class="nav-link">Contact</a>
+    <a href="#resume" class="nav-link">Resume</a>
+</div>
+
+<main>
+    <!-- =================================================================== -->
+    <!-- Hero Section                                                        -->
+    <!-- =================================================================== -->
+    <section id="home" class="hero">
+        <canvas class="hero-canvas" id="neuralCanvas" aria-hidden="true"></canvas>
+        <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="pulse-dot" aria-hidden="true"></span>
+                    <span>AI Engineer | Machine Learning Engineer</span>
+                </div>
+
+                <h1 class="hero-name">
+                    <span class="gradient-text">{{ profile.full_name }}</span>
+                </h1>
+
+                <p class="hero-headline">{{ profile.headline }}</p>
+
+                <p class="hero-description">{{ profile.hero_summary }}</p>
+
+                <div class="hero-cta">
+                    <a href="#projects" class="btn btn-primary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+                        View Projects
+                    </a>
+
+                    {% if resume_info.exists %}
+                    <a href="{{ resume_info.url }}" download class="btn btn-secondary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Download Resume
+                    </a>
+                    {% else %}
+                    <a href="#resume" class="btn btn-secondary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Download Resume
+                    </a>
+                    {% endif %}
+                </div>
+
+                <div class="hero-socials">
+                    <a href="{{ profile.github_url }}" target="_blank" rel="noopener noreferrer" class="social-pill">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.27 5.68.42.36.79 1.06.79 2.15v3.19c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                        GitHub
+                    </a>
+
+                    <a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="social-pill">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+                        LinkedIn
+                    </a>
+
+                    <a href="mailto:{{ profile.email }}" class="social-pill">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                        Email
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <aside class="ai-snapshot-card" aria-label="Engineer profile summary">
+                    <div class="snapshot-header">
+                        <div class="snapshot-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                        <span class="snapshot-title">engineer_profile.py</span>
+                    </div>
+                    <div class="snapshot-body">
+                        <div class="snapshot-row">
+                            <span class="snapshot-key">DEGREE</span>
+                            <span class="snapshot-val">{{ profile.education }}</span>
+                        </div>
+                        <div class="snapshot-row">
+                            <span class="snapshot-key">CGPA</span>
+                            <span class="snapshot-val">{{ profile.cgpa }} / 10</span>
+                        </div>
+                        <div class="snapshot-row">
+                            <span class="snapshot-key">CORE STACK</span>
+                            <span class="snapshot-val">Python • ML • DL • GenAI</span>
+                        </div>
+                        <div class="snapshot-row">
+                            <span class="snapshot-key">AI SYSTEMS</span>
+                            <span class="snapshot-val">RAG • LangGraph • Agents</span>
+                        </div>
+                        <div class="snapshot-row">
+                            <span class="snapshot-key">PORTFOLIO</span>
+                            <span class="snapshot-val">{{ featured_ai_projects|length }} AI + {{ additional_python_projects|length }} Python</span>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- About Me Section                                                    -->
+    <!-- =================================================================== -->
+    <section id="about" class="section section-alt">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-eyebrow">01 // About Me</span>
+                <h2 class="section-title">Practical AI Engineering &amp; Problem Solving</h2>
+                <p class="section-subtitle">Academic foundation, technical interests, and honest fresher engineering focus.</p>
+            </div>
+
+            <div class="about-grid">
+                <div class="glass-card reveal">
+                    <p class="about-intro-text">{{ profile.about_intro }}</p>
+
+                    <div class="about-meta-list">
+                        <div class="about-meta-item">
+                            <div class="meta-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                            </div>
+                            <div>
+                                <div class="meta-label">Education</div>
+                                <div class="meta-value">{{ profile.education }} &mdash; {{ profile.institution }} ({{ profile.education_period }}) &bull; CGPA: {{ profile.cgpa }} / 10</div>
+                            </div>
+                        </div>
+
+                        <div class="about-meta-item">
+                            <div class="meta-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                            </div>
+                            <div>
+                                <div class="meta-label">Publication</div>
+                                <div class="meta-value"><strong>&ldquo;{{ profile.publication.title }}&rdquo;</strong> &mdash; {{ profile.publication.venue }}. {{ profile.publication.summary }}</div>
+                            </div>
+                        </div>
+
+                        <div class="about-meta-item">
+                            <div class="meta-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            </div>
+                            <div>
+                                <div class="meta-label">Career Stage &amp; Location</div>
+                                <div class="meta-value">{{ profile.career_stage }} &bull; {{ profile.location }}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-pillars">
+                    <div class="glass-card pillar-card reveal">
+                        <h3>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 0-4 4v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2h-2V6a4 4 0 0 0-4-4Z"/></svg>
+                            AI Development Focus
+                        </h3>
+                        <p>{{ profile.technical_focus }}</p>
+                    </div>
+
+                    <div class="glass-card pillar-card reveal">
+                        <h3>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                            Engineering Approach
+                        </h3>
+                        <p>{{ profile.engineering_approach }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- Technical Skills Section                                            -->
+    <!-- =================================================================== -->
+    <section id="skills" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-eyebrow">02 // Technical Stack</span>
+                <h2 class="section-title">Technical Skills</h2>
+                <p class="section-subtitle">Tools, frameworks, and AI engineering capabilities applied across my projects.</p>
+            </div>
+
+            <div class="skills-grid">
+                {% for group in skill_groups %}
+                <article class="glass-card skill-category-card reveal">
+                    <div class="skill-cat-header">
+                        <h3 class="skill-cat-title">
+                            <span class="skill-cat-icon" aria-hidden="true">
+                                {% if group.icon == 'code' %}
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                                {% elif group.icon == 'brain' %}
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="12" r="2"/><path d="m8 7 8 4"/><path d="m8 17 8-4"/></svg>
+                                {% elif group.icon == 'sparkles' %}
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg>
+                                {% elif group.icon == 'server' %}
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                                {% else %}
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v4"/><path d="m12 11-5.5 6"/><path d="m12 11 5.5 6"/></svg>
+                                {% endif %}
+                            </span>
+                            {{ group.title }}
+                        </h3>
+                        <span class="skill-count">{{ group.skills|length }}</span>
+                    </div>
+                    <div class="skill-pills">
+                        {% for skill in group.skills %}
+                        <span class="skill-pill">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- Featured AI Projects Section                                        -->
+    <!-- =================================================================== -->
+    <section id="projects" class="section section-alt">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-eyebrow">03 // Featured AI Work</span>
+                <h2 class="section-title">Featured AI Projects</h2>
+                <p class="section-subtitle">Five AI-focused builds spanning RAG, Multi-Agent Systems, Machine Learning, and AI Automation.</p>
+            </div>
+
+            <div class="projects-controls reveal">
+                <div class="projects-top-bar">
+                    <div class="search-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                        <input type="search" id="projectSearch" class="search-input" placeholder="Search AI projects by title, model, or technology..." aria-label="Search featured AI projects">
+                    </div>
+                    <span class="projects-result-count" id="projectsResultCount">
+                        Showing {{ featured_ai_projects|length }} of {{ featured_ai_projects|length }} AI projects
+                    </span>
+                </div>
+
+                <div class="filter-pills" role="group" aria-label="Filter AI projects by category">
+                    <button type="button" class="filter-btn active" data-category="all">All ({{ featured_ai_projects|length }})</button>
+                    {% for cat in ai_categories %}
+                    <button type="button" class="filter-btn" data-category="{{ cat }}">{{ cat }}</button>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="projects-grid">
+                {% for project in featured_ai_projects %}
+                <article
+                    class="project-card featured-ai reveal"
+                    data-filter-key="{{ project.filter_key }}"
+                    data-search="{{ project.title }} {{ project.category }} {{ project.short_description }} {{ project.technologies|join(' ') }}"
+                >
+                    <div class="project-card-top">
+                        <span class="badge badge-category">{{ project.category }}</span>
+                        <span class="badge badge-status badge-status-{{ project.status|lower|replace(' ', '-')|replace('/', '-') }}">
+                            {{ project.status }}
+                        </span>
+                    </div>
+
+                    <div class="project-body">
+                        <h3 class="project-title">{{ project.title }}</h3>
+                        <p class="project-desc">{{ project.short_description }}</p>
+
+                        <div class="tech-stack">
+                            {% for tech in project.technologies[:7] %}
+                            <span class="tech-tag">{{ tech }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="project-footer">
+                        <button type="button" class="btn btn-ghost btn-sm open-project-modal" data-slug="{{ project.slug }}">
+                            View Details &rarr;
+                        </button>
+
+                        <div class="project-links">
+                            {% if project.github_url %}
+                            <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" aria-label="GitHub repository for {{ project.title }}">
+                                GitHub
+                            </a>
+                            {% endif %}
+                            {% if project.live_demo_url %}
+                            <a href="{{ project.live_demo_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" aria-label="Live demo for {{ project.title }}">
+                                Live Demo
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </article>
+                {% endfor %}
+
+                <div class="empty-state" id="projectsFilterEmpty" style="display: none;">
+                    <h3 style="font-family: var(--font-display); margin-bottom: 0.4rem;">No matching AI projects</h3>
+                    <p style="color: var(--text-secondary);">Try clearing the search query or selecting another category filter.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- Additional Python Projects Section                                  -->
+    <!-- =================================================================== -->
+    <section id="python-projects" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-eyebrow">04 // Foundations</span>
+                <h2 class="section-title">Additional Python Projects</h2>
+                <p class="section-subtitle">Supporting Python software engineering projects covering SQLite persistence, Pygame mechanics, and CLI utilities.</p>
+            </div>
+
+            <div class="projects-grid">
+                {% for project in additional_python_projects %}
+                <article class="project-card secondary-python reveal">
+                    <div class="project-card-top">
+                        <span class="badge badge-category">{{ project.category }}</span>
+                        <span class="badge badge-status badge-status-{{ project.status|lower|replace(' ', '-') }}">
+                            {{ project.status }}
+                        </span>
+                    </div>
+
+                    <div class="project-body">
+                        <h3 class="project-title">{{ project.title }}</h3>
+                        <p class="project-desc">{{ project.short_description }}</p>
+
+                        <div class="tech-stack">
+                            {% for tech in project.technologies %}
+                            <span class="tech-tag">{{ tech }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="project-footer">
+                        <button type="button" class="btn btn-ghost btn-sm open-project-modal" data-slug="{{ project.slug }}">
+                            View Details &rarr;
+                        </button>
+
+                        <div class="project-links">
+                            {% if project.github_url %}
+                            <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" aria-label="GitHub repository for {{ project.title }}">
+                                GitHub
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- Resume Section                                                      -->
+    <!-- =================================================================== -->
+    <section id="resume" class="section section-alt">
+        <div class="container">
+            <div class="glass-card resume-card reveal">
+                <div style="max-width: 660px;">
+                    <span class="section-eyebrow">05 // Curriculum Vitae</span>
+                    <h2 class="section-title" style="margin-bottom: 0.5rem;">Resume</h2>
+                    {% if resume_info.exists %}
+                    <p class="section-subtitle">Download my latest AI Engineer resume in PDF format for complete academic and project details.</p>
+                    {% else %}
+                    <p class="section-subtitle">
+                        Resume PDF is not uploaded yet. To enable instant download, please provide your PDF resume at
+                        <code style="font-family: var(--font-mono); color: var(--accent-primary);">{{ resume_info.expected_path }}</code>.
+                    </p>
+                    {% endif %}
+                </div>
+
+                <div>
+                    {% if resume_info.exists %}
+                    <a href="{{ resume_info.url }}" download class="btn btn-primary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Download Resume PDF
+                    </a>
+                    {% else %}
+                    <span class="btn btn-secondary" style="cursor: default; opacity: 0.78;" aria-disabled="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        Resume PDF Pending Upload
+                    </span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- Contact Section                                                     -->
+    <!-- =================================================================== -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-eyebrow">06 // Contact</span>
+                <h2 class="section-title">Get In Touch</h2>
+                <p class="section-subtitle">Open to entry-level AI Engineer, Machine Learning Engineer, and Generative AI Developer roles.</p>
+            </div>
+
+            <div class="contact-grid">
+                <article class="glass-card contact-card reveal">
+                    <div class="contact-card-head">
+                        <span class="meta-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                        </span>
+                        <div>
+                            <div class="meta-label">Email</div>
+                            <div class="meta-value" style="word-break: break-all;">{{ profile.email }}</div>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                        <a href="mailto:{{ profile.email }}" class="btn btn-primary btn-sm">Send Email</a>
+                        <button type="button" id="copyEmailBtn" data-email="{{ profile.email }}" class="btn btn-secondary btn-sm">Copy</button>
+                    </div>
+                </article>
+
+                <article class="glass-card contact-card reveal">
+                    <div class="contact-card-head">
+                        <span class="meta-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+                        </span>
+                        <div>
+                            <div class="meta-label">LinkedIn</div>
+                            <div class="meta-value">Professional Profile</div>
+                        </div>
+                    </div>
+                    <div>
+                        <a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Connect on LinkedIn &rarr;</a>
+                    </div>
+                </article>
+
+                <article class="glass-card contact-card reveal">
+                    <div class="contact-card-head">
+                        <span class="meta-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.27 5.68.42.36.79 1.06.79 2.15v3.19c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                        </span>
+                        <div>
+                            <div class="meta-label">GitHub</div>
+                            <div class="meta-value">Arya-kansara</div>
+                        </div>
+                    </div>
+                    <div>
+                        <a href="{{ profile.github_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Explore Repositories &rarr;</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- ======================================================================= -->
+<!-- Footer                                                                  -->
+<!-- ======================================================================= -->
+<footer class="footer">
+    <div class="container footer-inner">
+        <div class="footer-brand">
+            <h4>{{ profile.full_name }}</h4>
+            <p>{{ profile.headline }}</p>
+        </div>
+
+        <div class="footer-right">
+            <a href="{{ profile.github_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">GitHub</a>
+            <a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">LinkedIn</a>
+            <a href="mailto:{{ profile.email }}" class="btn btn-ghost btn-sm">Email</a>
+            <span class="footer-copy">&copy; {{ current_year }} {{ profile.full_name }}.</span>
+            <button type="button" id="backToTop" class="back-to-top" aria-label="Back to top">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 15-6-6-6 6"/></svg>
+                Top
+            </button>
+        </div>
+    </div>
+</footer>
+
+<!-- ======================================================================= -->
+<!-- Project Details Modal                                                   -->
+<!-- ======================================================================= -->
+<div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalProjectTitle" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-header">
+            <div>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem;">
+                    <span class="badge badge-category" id="modalProjectCategory"></span>
+                    <span class="badge badge-status" id="modalProjectStatus"></span>
+                </div>
+                <h2 id="modalProjectTitle" style="font-family: var(--font-display); font-size: 1.5rem;"></h2>
+            </div>
+            <button type="button" class="icon-btn" id="projectModalClose" aria-label="Close project details">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+        </div>
+
+        <div class="detail-block">
+            <h3 class="detail-heading">Project Overview</h3>
+            <p id="modalProjectOverview" class="detail-text"></p>
+        </div>
+
+        <div class="detail-block">
+            <h3 class="detail-heading">Problem Statement</h3>
+            <p id="modalProjectProblem" class="detail-text"></p>
+        </div>
+
+        <div class="detail-block">
+            <h3 class="detail-heading">Solution</h3>
+            <p id="modalProjectSolution" class="detail-text"></p>
+        </div>
+
+        <div class="detail-block">
+            <h3 class="detail-heading">Key Features</h3>
+            <ul id="modalProjectFeatures" class="detail-list"></ul>
+        </div>
+
+        <div class="detail-block">
+            <h3 class="detail-heading">Implementation Details</h3>
+            <p id="modalProjectImplementation" class="detail-text"></p>
+        </div>
+
+        <div class="detail-block">
+            <h3 class="detail-heading">Technologies Used</h3>
+            <div id="modalProjectTech" class="tech-stack"></div>
+        </div>
+
+        <div style="display: flex; gap: 0.7rem; flex-wrap: wrap; padding-top: 0.5rem;">
+            <a id="modalProjectGithub" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">GitHub Repository</a>
+            <a id="modalProjectDemo" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Live Demo</a>
+            <a id="modalProjectPageLink" href="#" class="btn btn-ghost btn-sm" style="margin-left: auto;">Open Full Page &rarr;</a>
+        </div>
+    </div>
+</div>
+
+<script type="application/json" id="projectsJsonData">{{ (featured_ai_projects + additional_python_projects) | tojson }}</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/neural-bg.js') }}"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}{{ project.title }} | {{ profile.full_name }}{% endblock %}
+{% block meta_description %}{{ project.short_description }}{% endblock %}
+
+{% block body %}
+<header class="navbar">
+    <div class="container nav-inner">
+        <a href="{{ url_for('public.index') }}" class="nav-brand">
+            <span class="brand-mark">AK</span>
+            <span>{{ profile.full_name }}</span>
+        </a>
+        <div class="nav-actions">
+            <a href="{{ url_for('public.index') }}#projects" class="btn btn-secondary btn-sm">&larr; Back to Projects</a>
+        </div>
+    </div>
+</header>
+
+<main class="section">
+    <div class="container" style="max-width: 880px;">
+        <article class="glass-card">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 1rem;">
+                <span class="badge badge-category">{{ project.category }}</span>
+                <span class="badge badge-status badge-status-{{ project.status|lower|replace(' ', '-')|replace('/', '-') }}">
+                    {{ project.status }}
+                </span>
+                {% if project.repo_name %}
+                <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); margin-left: auto;">
+                    repo: {{ project.repo_name }}
+                </span>
+                {% endif %}
+            </div>
+
+            <h1 class="section-title" style="margin-bottom: 0.75rem;">{{ project.title }}</h1>
+            <p class="section-subtitle" style="margin-bottom: 1.75rem;">{{ project.short_description }}</p>
+
+            <div class="detail-block">
+                <h2 class="detail-heading">Project Overview</h2>
+                <p class="detail-text">{{ project.overview }}</p>
+            </div>
+
+            <div class="detail-block">
+                <h2 class="detail-heading">Problem Statement</h2>
+                <p class="detail-text">{{ project.problem_statement }}</p>
+            </div>
+
+            <div class="detail-block">
+                <h2 class="detail-heading">Solution</h2>
+                <p class="detail-text">{{ project.solution }}</p>
+            </div>
+
+            {% if project.features %}
+            <div class="detail-block">
+                <h2 class="detail-heading">Key Features</h2>
+                <ul class="detail-list">
+                    {% for feat in project.features %}
+                    <li>{{ feat }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            <div class="detail-block">
+                <h2 class="detail-heading">Implementation Details</h2>
+                <p class="detail-text">{{ project.implementation_details }}</p>
+            </div>
+
+            <div class="detail-block">
+                <h2 class="detail-heading">Technologies Used</h2>
+                <div class="tech-stack">
+                    {% for tech in project.technologies %}
+                    <span class="tech-tag">{{ tech }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 0.85rem; flex-wrap: wrap; padding-top: 0.75rem;">
+                {% if project.github_url %}
+                <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub Repository</a>
+                {% endif %}
+                {% if project.live_demo_url %}
+                <a href="{{ project.live_demo_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Live Demo</a>
+                {% endif %}
+            </div>
+        </article>
+    </div>
+</main>
+{% endblock %}
